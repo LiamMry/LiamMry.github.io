@@ -2,14 +2,14 @@
 .project {
   --ink: #191919; --muted: #666; --line: rgba(33,34,40,.14); --band: #f5f6f8; --surface: #fff;
   --accent: #2370cd; --btn: #212228; --btn-ink: #fff;
-  --s1: #257de0; --s2: #f47230; --s3: #00b894;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --panel: #fff;
   color: var(--ink); font-size: 1rem; flex-grow: 1; min-width: 0;
 }
 @media (prefers-color-scheme: dark) {
   .project {
     --ink: #efefef; --muted: #a6a7ad; --line: rgba(255,255,255,.16); --band: #282a31; --surface: #212228;
     --accent: #6aabf1; --btn: #efefef; --btn-ink: #191919;
-    --s1: #338ced; --s2: #e76624; --s3: #00a888;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --panel: #0d1117;
   }
 }
 .project section { padding: 2.6rem 1.25rem; }
@@ -37,11 +37,30 @@
 .project .grid-labels .ours { font-weight: 600; }
 .project img.grid { display: block; width: 100%; height: auto; margin: 0; border-radius: 4px; background: #fff; }
 
-.project .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem; counter-reset: s; margin: 1.6rem 0 0; padding: 0; list-style: none; }
-.project .steps li { margin: 0; border-top: 2px solid var(--accent); padding-top: .8rem; min-width: 0; }
-.project .steps h3::before { counter-increment: s; content: counter(s) ". "; }
-.project .steps p { font-size: .95rem; margin: 0; }
 .project .math { overflow-x: auto; overflow-y: hidden; text-align: center; margin: 1rem 0; padding: .2rem 0; }
+
+/* Figures with their own background (light and dark versions) */
+.project .panel { background: var(--panel); border-radius: 8px; position: relative; }
+.project .panel img, .project .panel video { display: block; width: 100%; height: auto; margin: 0; }
+.project .teaser video { aspect-ratio: 1348 / 880; }
+.project .wide { overflow-x: auto; }
+.project .first { padding-top: 1.2rem; }
+.project .after { margin-top: 1.4rem; }
+.project .sub { text-align: center; color: var(--muted); font-weight: 400; margin-bottom: .8rem; }
+.project .next { margin-top: 2.6rem; }
+.project #teaserbtn { display: block; margin: .6rem auto 0; font: inherit; font-size: .85rem; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 2em; padding: .2em 1em; cursor: pointer; }
+
+.project .cmps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.project .cmps figure { margin: 0; text-align: center; }
+.project .cmps figcaption { margin-top: .5rem; font-size: .95rem; }
+.project .cmp { --p: 50%; position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; }
+.project .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.project .cmp img + img { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+.project .cmp::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 4px rgba(0,0,0,.6); pointer-events: none; }
+.project .cmp span { position: absolute; bottom: .5rem; font-size: .75rem; color: #fff; background: rgba(0,0,0,.6); border-radius: 3px; padding: .1em .5em; pointer-events: none; }
+.project .cmp .l { left: .5rem; } .project .cmp .r { right: .5rem; }
+.project .cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.project .cmp:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .project .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 0 0 1.1rem; }
 .project .tabs button { font: inherit; font-size: .92rem; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 2em; padding: .35em 1em; cursor: pointer; }
@@ -77,9 +96,14 @@
 .project .bib button { font: inherit; font-size: .85rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 2em; padding: .3em 1em; cursor: pointer; display: block; margin: 0 0 .6rem auto; }
 .project .ack { font-size: .9rem; color: var(--muted); margin: 1.4rem 0 0; }
 
+@media (prefers-color-scheme: dark) {
+  .project .panel { padding: .8rem; }
+}
 @media (max-width: 44rem) {
   .project section { padding: 2rem 1rem; }
-  .project .steps, .project .charts { grid-template-columns: minmax(0, 1fr); }
+  .project .charts { grid-template-columns: minmax(0, 1fr); }
   .project .grid-labels { font-size: .68rem; }
   .project .math { font-size: .84rem; }
+  .project .wide img { min-width: 42rem; }
+  .project .cmps { grid-template-columns: minmax(0, 20rem); justify-content: center; }
 }
