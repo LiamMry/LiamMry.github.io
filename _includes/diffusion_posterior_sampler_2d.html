@@ -10,7 +10,7 @@
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center">
   <button id="btnPlay" aria-label="pause or play"><i class="ti ti-player-pause" aria-hidden="true"></i> Pause</button>
   <button id="btnReset" aria-label="reset particles"><i class="ti ti-refresh" aria-hidden="true"></i> Reset</button>
-  <button id="btnMode">Prior sampling</button>
+  <button id="btnMode">Posterior sampling: off</button>
   <button id="btnArr">Score field: on</button>
   <div style="display:flex;align-items:center;gap:6px">
     <label for="spdSl" style="font-size:13px;color:var(--color-text-secondary)">Speed</label>
@@ -40,9 +40,9 @@
 const cv = document.getElementById('dc');
 const ctx = cv.getContext('2d');
 const CW = cv.width, CH = cv.height;
-const DOM = 4.5;
+const DOM = 4.5, DX = DOM*CW/CH; // same scale on both axes
 const MEANS = [[2.2,0],[-2.2,0],[0,2.2],[0,-2.2]];
-const SD = 0.65;
+const SD = 0.65, SY = 0.3; // data std per mode, measurement noise std
 const SM = 3.5, Sm = 0.04;
 const NS = 65, SPR = 14;
 
@@ -56,7 +56,7 @@ const ofcP = document.createElement('canvas');
 ofcP.width=LW; ofcP.height=LH;
 const octxP = ofcP.getContext('2d');
 
-let parts=[], si=0, ss=0, run=true, post=false, sarr=true, spd=3, yO=1.5, nPart=200;
+let parts=[], si=0, ss=0, run=true, post=false, sarr=true, spd=3, yO=1.5, nPart=200, timer=null;
 let dcSig=-1, dcSigPost=-1;
 
 function scoreP(x,y,sig){
@@ -70,10 +70,19 @@ function scoreP(x,y,sig){
   return W<1e-300?[0,0]:[sx/W,sy/W];
 }
 
+// DPS: the intractable p(y|x_sigma) is replaced by N(y; D1(x), SY^2), with D = E[x0|x].
+// Its gradient needs the Jacobian of D, which is Cov[x0|x]/sigma^2.
 function scorePost(x,y,sig){
-  const[sx,sy]=scoreP(x,y,sig);
-  const SY=0.3,r=x-yO;
-  return[sx-r/(SY*SY),sy];
+  const g2=sig*sig,s2=SD*SD+g2,a=SD*SD/s2,c=g2/s2;
+  let W=0,m1=0,m2=0,m11=0,m12=0;
+  for(const[mx,my]of MEANS){
+    const dx=x-mx,dy=y-my,w=Math.exp(-(dx*dx+dy*dy)/(2*s2));
+    W+=w;m1+=w*mx;m2+=w*my;m11+=w*mx*mx;m12+=w*mx*my;
+  }
+  if(W<1e-300)return[0,0];
+  m1/=W;m2/=W;m11=m11/W-m1*m1;m12=m12/W-m1*m2;
+  const r=(yO-(a*x+c*m1))/(SY*SY);
+  return[(m1-x)/s2+r*(a+c*m11/s2),(m2-y)/s2+r*c*m12/s2];
 }
 
 function dens(x,y,sig){
@@ -83,24 +92,32 @@ function dens(x,y,sig){
   return d/(MEANS.length*2*Math.PI*s2);
 }
 
+// exact noisy posterior p_sigma(x|y): what a perfect sampler would follow
 function densPost(x,y,sig){
-  const SY=0.3;
-  return dens(x,y,sig)*Math.exp(-(x-yO)*(x-yO)/(2*SY*SY));
+  const g2=sig*sig,e=SD*SD+SY*SY,k=SD*SD/e,v1=SD*SD*SY*SY/e+g2,v2=SD*SD+g2;
+  let d=0;
+  for(const[mx,my]of MEANS){
+    const q=yO-mx,dx=x-mx-k*q,dy=y-my;
+    d+=Math.exp(-q*q/(2*e)-dx*dx/(2*v1)-dy*dy/(2*v2));
+  }
+  return d;
 }
 
 function rn(){const u=1-Math.random(),v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v);}
-function tc(x,y){return[(x/DOM+1)*CW/2,(-y/DOM+1)*CH/2];}
-function fc(cx,cy){return[(cx/CW*2-1)*DOM,-(cy/CH*2-1)*DOM];}
-function fcL(lx,ly){return[(lx/LW*2-1)*DOM,-(ly/LH*2-1)*DOM];}
+function tc(x,y){return[(x/DX+1)*CW/2,(-y/DOM+1)*CH/2];}
+function fc(cx,cy){return[(cx/CW*2-1)*DX,-(cy/CH*2-1)*DOM];}
+function fcL(lx,ly){return[(lx/LW*2-1)*DX,-(ly/LH*2-1)*DOM];}
 
 function initP(){
+  clearTimeout(timer);timer=null;
   si=0;ss=0;dcSig=-1;dcSigPost=-1;
   parts=Array.from({length:nPart},()=>({x:rn()*SM,y:rn()*SM,tr:[]}));
 }
 
 function step(){
+  if(timer)return;
   const sig=sigs[si];
-  const alp=0.015*sig*sig;
+  const alp=0.05*sig*sig;
   const nsq=Math.sqrt(2*alp);
   for(const p of parts){
     p.tr.push([p.x,p.y]);
@@ -108,11 +125,9 @@ function step(){
     const[sx,sy]=post?scorePost(p.x,p.y,sig):scoreP(p.x,p.y,sig);
     p.x+=alp*sx+nsq*rn();
     p.y+=alp*sy+nsq*rn();
-    p.x=Math.max(-DOM*1.1,Math.min(DOM*1.1,p.x));
-    p.y=Math.max(-DOM*1.1,Math.min(DOM*1.1,p.y));
   }
   ss++;
-  if(ss>=SPR){ss=0;if(si<sigs.length-1)si++;else setTimeout(initP,700);}
+  if(ss>=SPR){ss=0;if(si<sigs.length-1)si++;else timer=setTimeout(initP,700);}
 }
 
 function buildDens(sig){
@@ -162,7 +177,7 @@ function buildDensPost(sig){
 function drawAxes(){
   ctx.save();
   ctx.strokeStyle='rgba(100,116,139,0.2)';ctx.lineWidth=0.5;
-  const[ax0,ay0]=tc(-DOM,0);const[ax1,ay1]=tc(DOM,0);
+  const[ax0,ay0]=tc(-DX,0);const[ax1,ay1]=tc(DX,0);
   ctx.beginPath();ctx.moveTo(ax0,ay0);ctx.lineTo(ax1,ay1);ctx.stroke();
   const[ax2,ay2]=tc(0,-DOM);const[ax3,ay3]=tc(0,DOM);
   ctx.beginPath();ctx.moveTo(ax2,ay2);ctx.lineTo(ax3,ay3);ctx.stroke();
@@ -233,7 +248,7 @@ function drawLabels(sig){
   ctx.save();
   ctx.fillStyle='rgba(148,163,184,0.7)';
   ctx.font='10px monospace';
-  ctx.fillText('p(x) = ¼ Σₖ 𝒩(x; μₖ, σ²data I)',8,CH-8);
+  ctx.fillText('p(x) = ¼ Σₖ 𝒩(x; μₖ, σ²data I)',22,CH-20);
   ctx.fillStyle='rgba(96,165,250,0.8)';
   ctx.fillText('σ(t) = '+sig.toFixed(3),CW-80,CH-8);
   ctx.restore();
@@ -270,7 +285,7 @@ document.getElementById('btnPlay').addEventListener('click',function(){
 document.getElementById('btnReset').addEventListener('click',initP);
 document.getElementById('btnMode').addEventListener('click',function(){
   post=!post;
-  this.textContent=post?'Posterior sampling':'Prior sampling';
+  this.textContent=post?'Posterior sampling: on':'Posterior sampling: off';
   document.getElementById('yCtrl').style.display=post?'flex':'none';
   document.getElementById('sMode').textContent=post?'posterior p(x|y)':'prior p(x)';
   document.getElementById('sScoreType').textContent=post?'analytical + DPS correction':'analytical (MoG)';

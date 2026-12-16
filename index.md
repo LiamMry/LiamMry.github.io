@@ -54,7 +54,7 @@ This is the core mechanism I study: in practice, the distribution is over *signa
 
 {% include diffusion_posterior_sampler_2d.html %}
 
-Toggle **Posterior sampling** to see what happens when a linear observation y = x<sub>1</sub> + noise is available. Particles now follow a *conditioned* score, this is the Diffusion Posterior Sampling (DPS) regime my publications analyse. The **posterior gap** I formalise in the JSTSP paper arises precisely when this conditioning is imprecise.
+Toggle **Posterior sampling** to see what happens when a linear observation y = x<sub>1</sub> + noise is available. Particles now follow a *conditioned* score, this is the Diffusion Posterior Sampling (DPS) regime my publications analyse. The red area shows the exact posterior at the current noise level, so you can compare it with where the DPS particles actually go. The **posterior gap** I formalise in the JSTSP paper arises precisely when this conditioning is imprecise.
 
 ---
 
