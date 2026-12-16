@@ -1,0 +1,189 @@
+<section class="hero">
+  <h1>Getting Your Guidance Weights Right in Diffusion and <span style="white-space:nowrap">Flow-Matching</span> Posterior Sampling</h1>
+  <p class="authors"><span><a href="{{ "/" | relative_url }}">Liam Moroy</a><sup>1</sup>,</span> <span>Jean-François Giovannelli<sup>2</sup>,</span> <span>Yoann Altmann<sup>1</sup>,</span> <span>Steve McLaughlin<sup>1</sup>,</span> <span>Frédéric Champagnat<sup>3</sup>,</span> <span>Guillaume Bourmaud<sup>2</sup></span></p>
+  <p class="affil"><sup>1</sup>Heriot-Watt University &nbsp; <sup>2</sup>IMS, Univ. Bordeaux, CNRS, BINP &nbsp; <sup>3</sup>ONERA</p>
+  <p class="venue">arXiv preprint, 2026</p>
+  <div class="links">
+    <a href="https://arxiv.org/pdf/2610.03503"><svg aria-hidden="true" viewBox="0 0 384 512"><path d="M181.9 256.1c-5-16-4.9-46.9-2-46.9 8.4 0 7.6 36.9 2 46.9zm-1.7 47.2c-7.7 20.2-17.3 43.3-28.4 62.7 18.3-7 39-17.2 62.9-21.9-12.7-9.6-24.9-23.4-34.5-40.8zM86.1 428.1c0 .8 13.2-5.4 34.9-40.2-6.7 6.3-29.1 24.5-34.9 40.2zM248 160h136v328c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V24C0 10.7 10.7 0 24 0h200v136c0 13.2 10.8 24 24 24zm-8 171.8c-20-12.2-33.3-29-42.7-53.8 4.5-18.5 11.6-46.6 6.2-64.2-4.7-29.4-42.4-26.5-47.8-6.8-5 18.3-.4 44.1 8.1 77-11.6 27.6-28.7 64.6-40.8 85.8-.1 0-.1.1-.2.1-27.1 13.9-73.6 44.5-54.5 68 5.6 6.9 16 10 21.5 10 17.9 0 35.7-18 61.1-61.8 25.8-8.5 54.1-19.1 79-23.2 21.7 11.8 47.1 19.5 64 19.5 29.2 0 31.2-32 19.7-43.4-13.9-13.6-54.3-9.7-73.6-7.2zM377 105L279 7c-4.5-4.5-10.6-7-17-7h-6v128h128v-6.1c0-6.3-2.5-12.4-7-16.9zm-74.1 255.3c4.1-2.7-2.5-11.9-42.8-9 37.1 15.8 42.8 9 42.8 9z"/></svg>Paper</a>
+    <a href="https://github.com/LiamMry/simca"><svg aria-hidden="true" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>Code</a>
+    <a href="https://arxiv.org/abs/2610.03503"><svg aria-hidden="true" viewBox="0 0 384 512"><path d="M224 136V0H24C10.7 0 0 10.7 0 24v464c0 13.3 10.7 24 24 24h336c13.3 0 24-10.7 24-24V160H248c-13.2 0-24-10.8-24-24zm64 236c0 6.6-5.4 12-12 12H108c-6.6 0-12-5.4-12-12v-8c0-6.6 5.4-12 12-12h168c6.6 0 12 5.4 12 12v8zm0-64c0 6.6-5.4 12-12 12H108c-6.6 0-12-5.4-12-12v-8c0-6.6 5.4-12 12-12h168c6.6 0 12 5.4 12 12v8zm0-72v8c0 6.6-5.4 12-12 12H108c-6.6 0-12-5.4-12-12v-8c0-6.6 5.4-12 12-12h168c6.6 0 12 5.4 12 12zm96-114.1v6.1H256V0h6.1c6.4 0 12.5 2.5 17 7l97.9 98c4.5 4.5 7 10.6 7 16.9z"/></svg>arXiv</a>
+    <a href="#bibtex"><svg aria-hidden="true" viewBox="0 0 512 512"><path d="M464 32H336c-26.5 0-48 21.5-48 48v128c0 26.5 21.5 48 48 48h80v64c0 35.3-28.7 64-64 64h-8c-13.3 0-24 10.7-24 24v48c0 13.3 10.7 24 24 24h8c88.4 0 160-71.6 160-160V80c0-26.5-21.5-48-48-48zm-288 0H48C21.5 32 0 53.5 0 80v128c0 26.5 21.5 48 48 48h80v64c0 35.3-28.7 64-64 64h-8c-13.3 0-24 10.7-24 24v48c0 13.3 10.7 24 24 24h8c88.4 0 160-71.6 160-160V80c0-26.5-21.5-48-48-48z"/></svg>BibTeX</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="grid-labels"><span>Reference</span><span>Measurement</span><span>DAPS</span><span>DPS</span><span class=ours>SIMCA (ours)</span></div>
+    <img class="grid" src="{{ "/assets/simca/box_comparison.webp" | relative_url }}" width="1500" height="891" alt="Box inpainting on three FFHQ faces: reference, masked measurement, and completions by DAPS, DPS and SIMCA">
+    <p class="caption">Box inpainting on FFHQ. SIMCA uses the same pretrained model and the same kind of measurement term as DPS. What changes is how the two are weighted: the weights are fitted in closed form instead of tuned by hand.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="text">
+    <h2>Abstract</h2>
+    <p>Training-free posterior sampling methods, also known as Plug-and-Play methods, leverage pretrained unconditional diffusion or flow-matching models to solve inverse problems. Most existing approaches rely on guidance weights to balance, at each time step, prior information from the unconditional score or velocity network with measurement consistency, yet the tuning of these weights is often not discussed and is largely left to heuristics. We introduce a simple and principled offline strategy for automatically tuning these guidance weights. Our key observation is that, at each time step, the conditional denoising score-matching objective for diffusion models, or the conditional flow-matching objective for flow-matching models, is a least-squares objective. Therefore, when the conditional prediction is expressed as a weighted sum of the unconditional network output and a measurement-guidance term, optimizing over these weights reduces to a two-dimensional linear least-squares problem. The resulting time-dependent guidance weights can be optimized offline for a given measurement operator, noise level and sampler at the cost of a single minibatch of sampling trajectories, without retraining or fine-tuning the pretrained generative model. Instantiated with the standard Tweedie-based measurement-consistency term, our approach improves posterior sampling and achieves state-of-the-art reconstruction performance across diffusion- and flow-matching-based methods. Moreover, the optimized guidance weights enable diffusion samplers to reduce the number of sampling steps from 1000 to 50 with no significant degradation in reconstruction quality.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Two numbers per timestep, solved in closed form</h2>
+    <div class="text">
+      <p>The conditional prediction is approximated by a weighted sum of the pretrained network \(\mathbf{u}_\theta\) and a measurement-guidance term \(\mathbf{f}\):</p>
+      <div class="math">\[\mathbf{c}_\theta(\mathbf{x}_t,\mathbf{y},t)\;\approx\; w_{u,t}\,\mathbf{u}_\theta(\mathbf{x}_t,t)+w_{f,t}\,\mathbf{f}(\mathbf{x}_t,\mathbf{y},t)\]</div>
+      <p>SIMCA (<b>sim</b>ulation-based <b>ca</b>libration) fits both weights on a few images with known ground truth. It goes through the timesteps from noise to data, repeating three operations:</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Evaluate</h3><p>On each calibration trajectory \(\mathbf{x}_t^{(i)}\), compute \(\mathbf{u}_i\), \(\mathbf{f}_i\) and the score- or flow-matching target \(\boldsymbol{\psi}_i\).</p></li>
+      <li><h3>Solve</h3><p>Minimise \(\sum_i \lVert w_u\mathbf{u}_i+w_f\mathbf{f}_i-\boldsymbol{\psi}_i\rVert^2\). This is a 2×2 linear system, \(\mathbf{w}_t^\star=\mathtt{H}^{-1}\mathbf{b}\).</p></li>
+      <li><h3>Advance</h3><p>Move the trajectories one sampler step with the weights just fitted, so the next fit sees the states the sampler really visits.</p></li>
+    </ol>
+    <p class="caption">A single calibration image is enough on FFHQ inpainting, at 0.11 s per timestep. Once fitted, the weights add no cost at inference.</p>
+  </div>
+</section>
+
+<section class="band" id="weights">
+  <div class="wrap">
+    <h2>The best weights are far from constant</h2>
+    <div class="tabs" data-tabs="weights"><button type="button" aria-pressed="true" data-v="FFHQ">FFHQ</button><button type="button" aria-pressed="false" data-v="ImageNet">ImageNet</button></div>
+    <div class="legend"><span><i style="background:var(--s1)"></i>Box inpainting</span><span><i style="background:var(--s2)"></i>Random inpainting</span><span><i style="background:var(--s3)"></i>Super-resolution ×4</span></div>
+    <div class="charts">
+      <div class="chart" data-k="u"><div class="ctitle">Prior weight \(w_{u,t}\)</div></div>
+      <div class="chart" data-k="f"><div class="ctitle">Guidance weight \(w_{f,t}\) (log scale)</div></div>
+    </div>
+    <p class="caption">Weights fitted by SIMCA with 1000 steps. Sampling runs from right (noise, t = 1) to left (data, t = 0). The guidance weight spans about seven orders of magnitude and changes with the operator. The prior weight stays near 1 until the last steps, where it rises.</p>
+    <details><summary>Show values as a table</summary><div class="scroll" id="wtable"></div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>From 1000 to 50 steps</h2>
+    <div class="tabs" data-tabs="steps"><button type="button" aria-pressed="true" data-v="box">Box inpainting</button><button type="button" aria-pressed="false" data-v="random">Random inpainting</button><button type="button" aria-pressed="false" data-v="sr">Super-resolution ×4</button><button type="button" aria-pressed="false" data-v="gaussian">Gaussian deblurring</button><button type="button" aria-pressed="false" data-v="motion">Motion deblurring</button></div>
+    <div class="grid-labels"><span>Reference</span><span>Measurement</span><span class=ours>SIMCA, 1000</span><span class=ours>SIMCA, 500</span><span class=ours>SIMCA, 50</span></div>
+    <div id="steps"><img class="grid" src="{{ "/assets/simca/steps_box.webp" | relative_url }}" width="1500" height="891" alt="Box inpainting on three FFHQ faces: reference, measurement, and SIMCA with 1000, 500 and 50 steps" data-v="box" loading="lazy"><img class="grid" src="{{ "/assets/simca/steps_random.webp" | relative_url }}" width="1500" height="891" alt="Random inpainting on three FFHQ faces: reference, measurement, and SIMCA with 1000, 500 and 50 steps" data-v="random" loading="lazy" hidden><img class="grid" src="{{ "/assets/simca/steps_sr.webp" | relative_url }}" width="1500" height="891" alt="Super-resolution ×4 on three FFHQ faces: reference, measurement, and SIMCA with 1000, 500 and 50 steps" data-v="sr" loading="lazy" hidden><img class="grid" src="{{ "/assets/simca/steps_gaussian.webp" | relative_url }}" width="1500" height="891" alt="Gaussian deblurring on three FFHQ faces: reference, measurement, and SIMCA with 1000, 500 and 50 steps" data-v="gaussian" loading="lazy" hidden><img class="grid" src="{{ "/assets/simca/steps_motion.webp" | relative_url }}" width="1500" height="891" alt="Motion deblurring on three FFHQ faces: reference, measurement, and SIMCA with 1000, 500 and 50 steps" data-v="motion" loading="lazy" hidden></div>
+    <p class="caption">Going from 1000 to 50 steps on FFHQ, PSNR drops by at most 0.3 dB (it improves on four of the five tasks) and LPIPS rises by at most 0.01. FID increases moderately. Each step count has its own calibration.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>The same recipe works for flow matching</h2>
+    <div class="grid-labels"><span>Reference</span><span>Measurement</span><span>Flower</span><span>PnP-Flow</span><span class=ours>SIMCA (ours)</span></div>
+    <img class="grid" src="{{ "/assets/simca/cat_comparison.webp" | relative_url }}" width="1500" height="891" alt="Box inpainting on three AFHQ-Cat images: reference, masked measurement, and completions by Flower, PnP-Flow and SIMCA" loading="lazy">
+    <p class="caption">Box inpainting on AFHQ-Cat with a flow-matching model. SIMCA is applied unchanged. On CelebA it improves on Flower by 1.7 dB PSNR for random inpainting and 1.2 dB for box inpainting.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Results with diffusion models</h2>
+    <div class="tabs" data-tabs="table"><button type="button" aria-pressed="true" data-v="FFHQ">FFHQ</button><button type="button" aria-pressed="false" data-v="ImageNet">ImageNet</button></div>
+    <div id="rtable">
+<div class="scroll" data-ds="FFHQ"><table><thead><tr><th></th><th colspan="2">SR ×4</th><th colspan="2">Box inpainting</th><th colspan="2">Random inpainting</th><th colspan="2">Gaussian deblurring</th><th colspan="2">Motion deblurring</th></tr><tr><th>Method</th><th>PSNR ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>LPIPS ↓</th></tr></thead><tbody>
+<tr><td>DPS</td><td>25.86</td><td>0.269</td><td>22.51</td><td>0.209</td><td>25.46</td><td>0.203</td><td>25.87</td><td>0.219</td><td>24.52</td><td>0.246</td></tr>
+<tr><td>DDRM</td><td>26.58</td><td>0.282</td><td>22.26</td><td>0.207</td><td>–</td><td>–</td><td>24.93</td><td>0.239</td><td>–</td><td>–</td></tr>
+<tr><td>DDNM</td><td>28.03</td><td>0.197</td><td><u>24.47</u></td><td>0.235</td><td>29.91</td><td>0.121</td><td>28.20</td><td>0.216</td><td>–</td><td>–</td></tr>
+<tr><td>DiffPIR</td><td>26.64</td><td>0.260</td><td>–</td><td>–</td><td>–</td><td>–</td><td>27.36</td><td>0.236</td><td>26.57</td><td>0.255</td></tr>
+<tr><td>FPS-SMC</td><td>28.42</td><td>0.204</td><td><b>24.86</b></td><td>0.146</td><td>28.21</td><td>0.261</td><td>26.54</td><td>0.253</td><td>27.39</td><td>0.227</td></tr>
+<tr><td>DAPS</td><td>29.07</td><td>0.177</td><td>24.07</td><td>0.133</td><td>31.12</td><td>0.098</td><td><b>29.19</b></td><td>0.165</td><td>29.66</td><td>0.157</td></tr>
+<tr class="ours ours-first"><td>SIMCA-1000</td><td>29.12</td><td>0.145</td><td>22.90</td><td><u>0.106</u></td><td>32.91</td><td><u>0.069</u></td><td>28.23</td><td><u>0.163</u></td><td><u>30.55</u></td><td><u>0.122</u></td></tr>
+<tr class="ours"><td>SIMCA-500</td><td><u>29.26</u></td><td><b>0.143</b></td><td>23.28</td><td><b>0.105</b></td><td><u>33.07</u></td><td><b>0.068</b></td><td>28.29</td><td><b>0.161</b></td><td><b>30.64</b></td><td><b>0.121</b></td></tr>
+<tr class="ours"><td>SIMCA-50</td><td><b>30.00</b></td><td><u>0.144</u></td><td>23.42</td><td>0.110</td><td><b>33.76</b></td><td>0.072</td><td><u>28.33</u></td><td>0.165</td><td>30.29</td><td>0.131</td></tr>
+</tbody></table></div>
+<div class="scroll" data-ds="ImageNet" hidden><table><thead><tr><th></th><th colspan="2">SR ×4</th><th colspan="2">Box inpainting</th><th colspan="2">Random inpainting</th><th colspan="2">Gaussian deblurring</th><th colspan="2">Motion deblurring</th></tr><tr><th>Method</th><th>PSNR ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>LPIPS ↓</th></tr></thead><tbody>
+<tr><td>DPS</td><td>21.13</td><td>0.361</td><td>18.94</td><td>0.257</td><td>23.52</td><td>0.297</td><td>20.31</td><td>0.397</td><td>18.96</td><td>0.423</td></tr>
+<tr><td>DDRM</td><td>22.62</td><td>0.324</td><td>18.63</td><td>0.254</td><td>–</td><td>–</td><td>21.26</td><td>0.443</td><td>–</td><td>–</td></tr>
+<tr><td>DDNM</td><td>23.96</td><td>0.475</td><td><u>21.64</u></td><td>0.319</td><td><b>31.16</b></td><td>0.191</td><td><b>28.06</b></td><td>0.278</td><td>–</td><td>–</td></tr>
+<tr><td>DiffPIR</td><td>23.18</td><td>0.371</td><td>–</td><td>–</td><td>–</td><td>–</td><td>22.80</td><td>0.355</td><td>24.01</td><td>0.366</td></tr>
+<tr><td>FPS-SMC</td><td>24.82</td><td>0.313</td><td><b>22.16</b></td><td>0.208</td><td>24.52</td><td>0.316</td><td>23.91</td><td>0.387</td><td>24.52</td><td>0.326</td></tr>
+<tr><td>DAPS</td><td>25.89</td><td>0.276</td><td>21.43</td><td>0.214</td><td>28.44</td><td>0.135</td><td><u>26.15</u></td><td><b>0.253</b></td><td><b>27.86</b></td><td><b>0.196</b></td></tr>
+<tr class="ours ours-first"><td>SIMCA-1000</td><td>26.14</td><td><u>0.241</u></td><td>19.56</td><td><b>0.185</b></td><td>29.22</td><td><b>0.109</b></td><td>25.28</td><td>0.281</td><td><u>27.67</u></td><td><u>0.210</u></td></tr>
+<tr class="ours"><td>SIMCA-500</td><td><u>26.17</u></td><td><b>0.239</b></td><td>19.63</td><td><u>0.186</u></td><td>29.30</td><td><u>0.110</u></td><td>25.19</td><td><u>0.272</u></td><td><u>27.67</u></td><td>0.211</td></tr>
+<tr class="ours"><td>SIMCA-50</td><td><b>26.45</b></td><td>0.244</td><td>19.86</td><td>0.210</td><td><u>29.46</u></td><td>0.132</td><td>25.02</td><td>0.294</td><td>26.77</td><td>0.236</td></tr>
+</tbody></table></div>
+    </div>
+    <p class="caption"><b>Best</b> and <u>second best</u> per column. SIMCA-<i>K</i> is calibrated and sampled with <i>K</i> steps. SSIM, FID and the flow-matching tables are in the <a href="https://arxiv.org/abs/2610.03503">paper</a>.</p>
+    <div class="text" style="margin-top:1.6rem">
+      <h3>Where it does not help</h3>
+      <p>The strongest baselines stay ahead on ImageNet Gaussian deblurring, and on AFHQ-Cat deblurring and denoising. The weights also depend on the operator, noise level, model, sampler and number of steps, so they have to be refitted when any of these changes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="bibtex">
+  <div class="text">
+    <h2>BibTeX</h2>
+    <div class="bib"><button type="button" id="copybib">Copy</button><pre id="bibtext">{% raw %}@article{moroy2026guidance,
+  title   = {Getting Your Guidance Weights Right in Diffusion and Flow-Matching Posterior Sampling},
+  author  = {Moroy, Liam and Giovannelli, Jean-Fran{\c{c}}ois and Altmann, Yoann and McLaughlin, Steve and Champagnat, Fr{\'e}d{\'e}ric and Bourmaud, Guillaume},
+  journal = {arXiv preprint arXiv:2610.03503},
+  year    = {2026}
+}{% endraw %}</pre></div>
+    <p class="ack">Page structure inspired by the <a href="https://mehrsapo.github.io/Flower/">Flower</a> project page. Figures and results are from the paper (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+  </div>
+</section>
+
+<script>
+(function(){
+const W={"t":[0.0,0.002,0.004,0.006,0.008,0.01,0.012,0.014,0.016,0.018,0.02,0.028,0.036,0.044,0.052,0.06,0.068,0.076,0.084,0.092,0.1,0.12,0.14,0.16,0.18,0.2,0.22,0.24,0.26,0.28,0.3,0.32,0.34,0.36,0.38,0.4,0.42,0.44,0.46,0.48,0.5,0.52,0.54,0.56,0.58,0.6,0.62,0.64,0.66,0.68,0.7,0.72,0.74,0.76,0.78,0.8,0.82,0.84,0.86,0.88,0.9,0.92,0.94,0.96,0.98,0.999],"FFHQ":[{"u":[1.416,1.135,1.075,1.052,1.04,1.032,1.026,1.022,1.02,1.017,1.016,1.011,1.009,1.007,1.006,1.005,1.004,1.004,1.004,1.003,1.003,1.002,1.002,1.002,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999,1.0,0.9999,1.0,1.0,1.0],"f":[3.53,2.5,2.06,1.69,1.39,1.15,0.957,0.806,0.686,0.589,0.511,0.311,0.207,0.147,0.11,0.0848,0.0672,0.0544,0.0452,0.0378,0.0319,0.0221,0.0161,0.012,0.00921,0.0072,0.00572,0.00458,0.0037,0.00303,0.00249,0.00206,0.00168,0.00137,0.00114,0.000926,0.000752,0.000617,0.000494,0.0004,0.000322,0.000266,0.000207,0.000163,0.000133,0.000103,8.19e-05,6.22e-05,4.71e-05,3.76e-05,2.89e-05,2.17e-05,1.63e-05,1.23e-05,9.44e-06,7.17e-06,5.34e-06,3.89e-06,2.79e-06,2.07e-06,1.57e-06,1.09e-06,6.96e-07,4.48e-07,2.97e-07,2.09e-07]},{"u":[1.333,1.14,1.103,1.084,1.073,1.064,1.056,1.049,1.044,1.039,1.035,1.024,1.017,1.012,1.009,1.007,1.006,1.004,1.004,1.003,1.002,1.001,1.001,1.001,1.0,1.0,1.0,1.0,0.9999,0.9999,0.9999,0.9998,0.9999,0.9998,0.9998,0.9998,0.9998,0.9998,0.9998,0.9998,0.9998,0.9998,0.9998,0.9998,0.9998,0.9998,0.9998,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999,1.0,1.0,1.0,1.0],"f":[7.21,4.36,3.51,2.92,2.47,2.1,1.8,1.56,1.36,1.2,1.06,0.688,0.479,0.352,0.269,0.212,0.17,0.139,0.116,0.0978,0.0837,0.0589,0.0429,0.0326,0.0253,0.0198,0.0159,0.0127,0.0103,0.00841,0.00685,0.00562,0.00458,0.00381,0.00313,0.00259,0.00213,0.00173,0.00141,0.00114,0.000927,0.000747,0.000596,0.000475,0.000375,0.000301,0.000234,0.000179,0.000138,0.000107,8.19e-05,6.2e-05,4.67e-05,3.44e-05,2.56e-05,1.93e-05,1.44e-05,1.07e-05,7.75e-06,5.56e-06,3.98e-06,2.73e-06,1.8e-06,1.18e-06,7.93e-07,5.64e-07]},{"u":[1.477,1.203,1.137,1.104,1.085,1.071,1.061,1.053,1.047,1.042,1.038,1.027,1.021,1.016,1.013,1.011,1.009,1.007,1.006,1.005,1.004,1.003,1.002,1.002,1.001,1.001,1.001,1.001,1.001,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9999,0.9999,0.9999,1.0,0.9999,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"f":[10.1,6.4,5.45,4.94,4.63,4.39,4.16,3.95,3.76,3.58,3.41,2.79,2.28,1.86,1.52,1.26,1.05,0.882,0.746,0.638,0.549,0.386,0.28,0.208,0.16,0.124,0.0971,0.0772,0.0613,0.0498,0.0401,0.0326,0.0263,0.0212,0.0172,0.014,0.0113,0.00904,0.00739,0.00592,0.00471,0.00376,0.00297,0.00236,0.00185,0.00144,0.00113,0.000882,0.000669,0.000502,0.00038,0.000297,0.000224,0.000169,0.000126,9.75e-05,7.21e-05,5.52e-05,4.05e-05,2.81e-05,2.15e-05,1.55e-05,9.7e-06,5.99e-06,3.74e-06,2.47e-06]}],"ImageNet":[{"u":[1.277,1.112,1.067,1.047,1.036,1.03,1.025,1.022,1.019,1.018,1.016,1.012,1.01,1.008,1.008,1.007,1.006,1.006,1.005,1.005,1.005,1.004,1.004,1.003,1.003,1.003,1.002,1.002,1.002,1.002,1.002,1.002,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.0,1.001,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"f":[5.34,3.45,2.52,1.87,1.41,1.18,0.943,0.792,0.643,0.541,0.456,0.286,0.183,0.129,0.0976,0.0718,0.0613,0.0505,0.0416,0.0346,0.0294,0.0204,0.015,0.0112,0.00855,0.00667,0.00534,0.00435,0.00348,0.00285,0.00231,0.0019,0.00162,0.00133,0.00108,0.000884,0.000726,0.000582,0.000477,0.000387,0.000314,0.000252,0.000205,0.000162,0.000134,0.000105,8.02e-05,6.53e-05,5.16e-05,4.06e-05,3e-05,2.38e-05,1.65e-05,1.39e-05,9.84e-06,7.28e-06,5.51e-06,4.14e-06,2.76e-06,1.98e-06,1.46e-06,9.72e-07,6.68e-07,4.96e-07,3.8e-07,2.67e-07]},{"u":[1.317,1.137,1.091,1.072,1.062,1.055,1.049,1.045,1.041,1.039,1.036,1.028,1.022,1.018,1.014,1.012,1.01,1.008,1.007,1.006,1.005,1.004,1.003,1.003,1.002,1.002,1.002,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"f":[7.88,4.19,3.31,2.68,2.21,1.86,1.58,1.34,1.14,1.02,0.898,0.577,0.398,0.294,0.228,0.18,0.151,0.126,0.107,0.0928,0.0796,0.0578,0.0427,0.0328,0.0255,0.0203,0.0162,0.0131,0.0107,0.00863,0.00709,0.00591,0.00488,0.00402,0.00332,0.00272,0.00226,0.00181,0.00142,0.00118,0.00096,0.000782,0.000633,0.000491,0.000377,0.000296,0.000238,0.000186,0.000149,0.000117,8.94e-05,6.74e-05,5.18e-05,4.03e-05,2.95e-05,2.09e-05,1.62e-05,1.2e-05,8.18e-06,6.18e-06,4.54e-06,3.07e-06,2.13e-06,1.54e-06,1.16e-06,7.77e-07]},{"u":[1.21,1.097,1.068,1.058,1.05,1.043,1.038,1.035,1.032,1.03,1.028,1.021,1.016,1.013,1.011,1.009,1.007,1.006,1.006,1.005,1.005,1.004,1.003,1.003,1.002,1.002,1.002,1.002,1.002,1.002,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.001,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"f":[15.1,9.33,6.72,6.08,5.35,4.91,4.53,4.26,4.05,3.9,3.75,3.14,2.55,2.13,1.73,1.4,1.16,0.96,0.801,0.673,0.57,0.391,0.281,0.207,0.156,0.118,0.0933,0.0732,0.058,0.0482,0.0375,0.0312,0.0255,0.0208,0.0171,0.0136,0.0115,0.00907,0.00713,0.00592,0.00472,0.00379,0.00296,0.00233,0.00179,0.00146,0.00108,0.000777,0.000714,0.000554,0.000425,0.000321,0.000247,0.000191,0.00014,9.97e-05,7.65e-05,5.66e-05,3.88e-05,2.92e-05,2.15e-05,1.45e-05,1.01e-05,7.29e-06,5.51e-06,3.68e-06]}]};
+const N=["Box inpainting", "Random inpainting", "Super-resolution ×4"];
+
+const root=document.querySelector('.project'),NS='http://www.w3.org/2000/svg';
+const L=44,Rt=10,Tp=8,B=38,VW=400,VH=250;
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const X=t=>L+t*(VW-L-Rt);
+const sup=n=>String(n).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const fmt=v=>v>=0.01?v.toFixed(3):v.toExponential(1).replace(/e(.*)/,(m,e)=>' × 10'+sup(+e));
+let ds='FFHQ';
+function scale(k){
+  const all=W[ds].flatMap(s=>s[k]);let lo=Math.min(...all),hi=Math.max(...all),ticks=[];
+  if(k==='f'){lo=Math.floor(Math.log10(lo));hi=Math.ceil(Math.log10(hi));for(let e=lo;e<=hi;e+=2)ticks.push([e,'10'+sup(e)]);}
+  else{const st=hi-lo>1?0.5:hi-lo>0.4?0.2:0.1;lo=Math.floor(lo/st+.02)*st;hi=Math.ceil(hi/st-1e-9)*st;for(let v=lo;v<=hi+1e-9;v+=st)ticks.push([v,v.toFixed(1)]);}
+  const g=k==='f'?Math.log10:v=>v;
+  return{ticks,Y:v=>VH-B-(g(v)-lo)/(hi-lo)*(VH-B-Tp),Yt:v=>VH-B-(v-lo)/(hi-lo)*(VH-B-Tp)};
+}
+function draw(box){
+  const k=box.dataset.k,{ticks,Y,Yt}=scale(k);
+  box.querySelectorAll('svg,.tip').forEach(e=>e.remove());
+  const svg=el('svg',{viewBox:`0 0 ${VW} ${VH}`,role:'img','aria-label':(k==='u'?'Prior':'Guidance')+' weight against t on '+ds},box);
+  for(const[v,s]of ticks){el('line',{x1:L,x2:VW-Rt,y1:Yt(v),y2:Yt(v),stroke:'var(--line)'},svg);el('text',{x:L-7,y:Yt(v)+4,'text-anchor':'end'},svg).textContent=s;}
+  for(const t of[0,.2,.4,.6,.8,1])el('text',{x:X(t),y:VH-B+17,'text-anchor':'middle'},svg).textContent=t.toFixed(1);
+  el('text',{x:(L+VW-Rt)/2,y:VH-3,'text-anchor':'middle'},svg).textContent='timestep t';
+  W[ds].forEach((s,i)=>el('path',{d:s[k].map((v,j)=>(j?'L':'M')+X(W.t[j]).toFixed(1)+' '+Y(v).toFixed(1)).join(''),fill:'none',stroke:`var(--s${i+1})`,'stroke-width':2,'stroke-linejoin':'round'},svg));
+  const cross=el('line',{y1:Tp,y2:VH-B,stroke:'var(--muted)',visibility:'hidden'},svg);
+  const dots=W[ds].map((s,i)=>el('circle',{r:4,fill:`var(--s${i+1})`,stroke:'var(--band)','stroke-width':2,visibility:'hidden'},svg));
+  const tip=document.createElement('div');tip.className='tip';tip.hidden=true;box.appendChild(tip);
+  svg.addEventListener('pointermove',e=>{
+    const r=svg.getBoundingClientRect(),t=((e.clientX-r.left)/r.width*VW-L)/(VW-L-Rt);
+    let j=0;W.t.forEach((v,q)=>{if(Math.abs(v-t)<Math.abs(W.t[j]-t))j=q;});
+    const x=X(W.t[j]);cross.setAttribute('x1',x);cross.setAttribute('x2',x);cross.setAttribute('visibility','visible');
+    dots.forEach((d,i)=>{d.setAttribute('cx',x);d.setAttribute('cy',Y(W[ds][i][k][j]));d.setAttribute('visibility','visible');});
+    tip.innerHTML='t = '+W.t[j].toFixed(3)+W[ds].map((s,i)=>`<br><i style="background:var(--s${i+1})"></i>${N[i]}: <b>${fmt(s[k][j])}</b>`).join('');
+    tip.hidden=false;const px=x/VW*r.width;
+    tip.style.left=Math.max(0,Math.min(r.width-tip.offsetWidth,px>r.width/2?px-tip.offsetWidth-12:px+12))+'px';
+  });
+  svg.addEventListener('pointerleave',()=>{tip.hidden=true;[cross,...dots].forEach(d=>d.setAttribute('visibility','hidden'));});
+}
+function weights(){
+  root.querySelectorAll('.chart').forEach(draw);
+  const rows=[0,.1,.2,.4,.6,.8,.999].map(t=>W.t.indexOf(t)).filter(j=>j>=0);
+  document.getElementById('wtable').innerHTML='<table><thead><tr><th></th>'+N.map(n=>`<th colspan="2">${n}</th>`).join('')+'</tr><tr><th>t</th>'+N.map(()=>'<th>prior</th><th>guidance</th>').join('')+'</tr></thead><tbody>'+rows.map(j=>`<tr><td>${W.t[j]}</td>`+W[ds].map(s=>`<td>${fmt(s.u[j])}</td><td>${fmt(s.f[j])}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
+}
+const on={
+  weights:v=>{ds=v;weights();},
+  steps:v=>document.querySelectorAll('#steps img').forEach(i=>i.hidden=i.dataset.v!==v),
+  table:v=>document.querySelectorAll('#rtable > div').forEach(d=>d.hidden=d.dataset.ds!==v)
+};
+root.querySelectorAll('.tabs').forEach(g=>g.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  on[g.dataset.tabs](b.dataset.v);
+}));
+document.getElementById('copybib').addEventListener('click',function(){
+  navigator.clipboard.writeText(document.getElementById('bibtext').textContent).then(()=>{this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1500);},()=>{this.textContent='Copy failed';});
+});
+weights();
+})();
+</script>
