@@ -9,7 +9,7 @@ layout: post
 
 <div style="border: 1px solid rgba(74,144,217,0.35); border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; background: rgba(74,144,217,0.05);">
   <div style="font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.07em; color:#4a90d9; margin-bottom:0.5rem;">Key contribution</div>
-  <p style="margin:0 0 0.5rem;"><strong>First systematic evaluation</strong> of whether PnP diffusion methods (DPS, ΠG, FPS) actually sample from the posterior in sparse-view CT — not just produce sharp images.</p>
+  <p style="margin:0 0 0.5rem;"><strong>First systematic evaluation</strong> of whether PnP diffusion methods (DPS, ΠGDM, FPS) actually sample from the posterior in sparse-view CT — not just produce sharp images.</p>
   <p style="margin:0; font-size:0.88rem; opacity:0.75;">Venue: ICASSP 2025 · <a href="https://ieeexplore.ieee.org/document/10888207">Conference Paper</a></p>
 </div>
 
@@ -66,7 +66,7 @@ Two criteria to assess the *approximate posterior* \\( \tilde{p}(\mathbf{x} \ver
 
 - **MCG** [Chung et al.]: manifold constraints  
 - **DPS** [Chung et al.]: simplified posterior sampling  
-- **ΠG** [Song et al.]: pseudoinverse-guided
+- **ΠGDM** [Song et al.]: pseudoinverse-guided
 
 ---
 

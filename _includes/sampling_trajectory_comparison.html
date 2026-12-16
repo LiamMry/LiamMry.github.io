@@ -1,42 +1,43 @@
 
-<h2 class="sr-only">Sampling trajectory comparison — DDPM stochastic SDE versus DDIM probability flow ODE versus OT-Flow Matching on a 2D mixture of Gaussians</h2>
+<h2 class="sr-only">Sampling trajectory comparison — DDPM stochastic SDE versus DDIM probability flow ODE versus Flow Matching versus re-noising on a 2D mixture of Gaussians</h2>
 
 <div style="padding:0.5rem 0">
 
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:5px;text-align:center">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px;text-align:center">
   <div>
     <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">DDPM</div>
     <div style="font-size:10px;color:var(--color-text-secondary);font-family:var(--font-mono)">reverse SDE · stochastic</div>
-    <div style="font-size:9px;font-family:var(--font-mono);color:#f59e0b;margin-top:2px">dx = 2β ∇log p dt + √β dW</div>
+    <div style="font-size:10px;font-family:var(--font-mono);color:#f59e0b;margin:2px 0 5px">x ← x + (σ² − σ₋²) ∇log p_σ + σ̃ z</div>
+    <canvas id="cv0" width="424" height="440" style="width:100%;border-radius:var(--border-radius-md);display:block"></canvas>
+    <div style="height:2px;margin-top:4px;background:var(--color-background-secondary);border-radius:1px;overflow:hidden"><div id="pb0" style="height:100%;width:0%;background:#f59e0b;transition:width 0.1s linear"></div></div>
   </div>
   <div>
     <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">DDIM</div>
     <div style="font-size:10px;color:var(--color-text-secondary);font-family:var(--font-mono)">prob. flow ODE · deterministic</div>
-    <div style="font-size:9px;font-family:var(--font-mono);color:#5b8cf8;margin-top:2px">dx = β ∇log p dt</div>
+    <div style="font-size:10px;font-family:var(--font-mono);color:#5b8cf8;margin:2px 0 5px">x ← x̂₀ + (σ₋/σ)(x − x̂₀)</div>
+    <canvas id="cv1" width="424" height="440" style="width:100%;border-radius:var(--border-radius-md);display:block"></canvas>
+    <div style="height:2px;margin-top:4px;background:var(--color-background-secondary);border-radius:1px;overflow:hidden"><div id="pb1" style="height:100%;width:0%;background:#5b8cf8;transition:width 0.1s linear"></div></div>
   </div>
   <div>
     <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Flow Matching</div>
-    <div style="font-size:10px;color:var(--color-text-secondary);font-family:var(--font-mono)">OT-FM · straight paths</div>
-    <div style="font-size:9px;font-family:var(--font-mono);color:#10b981;margin-top:2px">dx = (x₁ − x₀) dt</div>
+    <div style="font-size:10px;color:var(--color-text-secondary);font-family:var(--font-mono)">marginal velocity ODE · deterministic</div>
+    <div style="font-size:10px;font-family:var(--font-mono);color:#10b981;margin:2px 0 5px">dx = 𝔼[x₁ − x₀ | x_t = x] dt</div>
+    <canvas id="cv2" width="424" height="440" style="width:100%;border-radius:var(--border-radius-md);display:block"></canvas>
+    <div style="height:2px;margin-top:4px;background:var(--color-background-secondary);border-radius:1px;overflow:hidden"><div id="pb2" style="height:100%;width:0%;background:#10b981;transition:width 0.1s linear"></div></div>
   </div>
-</div>
-
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
-  <canvas id="cv0" width="212" height="220" style="width:100%;border-radius:var(--border-radius-md);display:block"></canvas>
-  <canvas id="cv1" width="212" height="220" style="width:100%;border-radius:var(--border-radius-md);display:block"></canvas>
-  <canvas id="cv2" width="212" height="220" style="width:100%;border-radius:var(--border-radius-md);display:block"></canvas>
-</div>
-
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px">
-  <div style="height:2px;background:var(--color-background-secondary);border-radius:1px;overflow:hidden"><div id="pb0" style="height:100%;width:0%;background:#f59e0b;transition:width 0.1s linear"></div></div>
-  <div style="height:2px;background:var(--color-background-secondary);border-radius:1px;overflow:hidden"><div id="pb1" style="height:100%;width:0%;background:#5b8cf8;transition:width 0.1s linear"></div></div>
-  <div style="height:2px;background:var(--color-background-secondary);border-radius:1px;overflow:hidden"><div id="pb2" style="height:100%;width:0%;background:#10b981;transition:width 0.1s linear"></div></div>
+  <div>
+    <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Re-noise</div>
+    <div style="font-size:10px;color:var(--color-text-secondary);font-family:var(--font-mono)">denoise, then fresh noise · stochastic</div>
+    <div style="font-size:10px;font-family:var(--font-mono);color:#f472b6;margin:2px 0 5px">x ← x̂₀ + σ₋ z</div>
+    <canvas id="cv3" width="424" height="440" style="width:100%;border-radius:var(--border-radius-md);display:block"></canvas>
+    <div style="height:2px;margin-top:4px;background:var(--color-background-secondary);border-radius:1px;overflow:hidden"><div id="pb3" style="height:100%;width:0%;background:#f472b6;transition:width 0.1s linear"></div></div>
+  </div>
 </div>
 
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center">
   <button id="btnPl"><i class="ti ti-player-pause" aria-hidden="true"></i> Pause</button>
   <button id="btnRs"><i class="ti ti-refresh" aria-hidden="true"></i> Reset</button>
-  <button id="btnDens">p_σ density: off</button>
+  <button id="btnDens">noisy density: off</button>
   <div style="display:flex;align-items:center;gap:6px">
     <label for="nSl" style="font-size:13px;color:var(--color-text-secondary)">Steps = <b id="nLb">25</b></label>
     <input id="nSl" type="range" min="5" max="120" value="25" step="5" style="width:90px">
@@ -62,17 +63,17 @@
 
 <script>
 (function(){
-const CVS=[0,1,2].map(i=>document.getElementById('cv'+i));
-const CXS=CVS.map(c=>c.getContext('2d'));
+const CVS=[0,1,2,3].map(i=>document.getElementById('cv'+i));
+const CXS=CVS.map(c=>{const x=c.getContext('2d');x.scale(2,2);return x;});
 const CW=212,CH=220,DOM=4.1;
 const MU=[[2.2,0],[-2.2,0],[0,2.2],[0,-2.2]];
 const SD=0.65,SM=3.0,Sm=0.05;
 let NP=65;
-const TC=['#f59e0b','#5b8cf8','#10b981'];
+const TC=['#f59e0b','#5b8cf8','#10b981','#f472b6'];
 
 let NS=25,spd=1,run=true,si=0,restarting=false,showDens=false;
-let PP=[[],[],[]],sigs=[],fmT=[],fmK=[],fmX1=[];
-let DC=null,DCT=null,lastSigT=-1;
+let PP=[[],[],[],[]],sigs=[],fmT=[],timer=null;
+let DC=null,DCT=null,DCF=null,lastSi=-1;
 
 function scr(x,y,s){
   const s2=SD*SD+s*s;let W=0,sx=0,sy=0;
@@ -84,60 +85,60 @@ function den0(x,y){
   for(const[mx,my]of MU){const dx=x-mx,dy=y-my;d+=Math.exp(-(dx*dx+dy*dy)/(2*s2));}
   return d/(MU.length*2*Math.PI*s2);
 }
-function denSig(x,y,sig){
-  const s2=SD*SD+sig*sig;let d=0;
-  for(const[mx,my]of MU){const dx=x-mx,dy=y-my;d+=Math.exp(-(dx*dx+dy*dy)/(2*s2));}
-  return d/(MU.length*2*Math.PI*s2);
+// density of the Gaussian mixture with means a*mu_k and variance v
+function denAt(x,y,a,v){
+  let d=0;
+  for(const[mx,my]of MU){const dx=x-a*mx,dy=y-a*my;d+=Math.exp(-(dx*dx+dy*dy)/(2*v));}
+  return d/(MU.length*2*Math.PI*v);
+}
+// exact marginal velocity E[x1-x0 | x_t=x] for x_t=(1-t)x0+t*x1, x0~N(0,SM^2 I), x1~data
+function vel(x,y,t){
+  const v=(1-t)*(1-t)*SM*SM+t*t*SD*SD,c=(t*SD*SD-(1-t)*SM*SM)/v;
+  let W=0,vx=0,vy=0;
+  for(const[mx,my]of MU){
+    const dx=x-t*mx,dy=y-t*my,w=Math.exp(-(dx*dx+dy*dy)/(2*v));
+    W+=w;vx+=w*(mx+c*dx);vy+=w*(my+c*dy);
+  }
+  return W<1e-300?[0,0]:[vx/W,vy/W];
 }
 function rn(){return Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.283*Math.random());}
 function tc(x,y){return[(x/DOM+1)*CW/2,(-y/DOM+1)*CH/2];}
-function cl(v){return Math.max(-DOM*1.1,Math.min(DOM*1.1,v));}
-function nrM(x,y){let b=0,bd=1e9;MU.forEach(([mx,my],k)=>{const d=(x-mx)**2+(y-my)**2;if(d<bd){bd=d;b=k;}});return b;}
-
 function mkSch(){
   sigs=Array.from({length:NS+1},(_,i)=>SM*Math.pow(Sm/SM,i/NS));
   fmT=Array.from({length:NS+1},(_,i)=>i/NS);
 }
 
 function init(){
-  si=0;restarting=false;DC=null;DCT=null;lastSigT=-1;mkSch();
-  const S0=Array.from({length:NP},()=>[rn()*SM,rn()*SM]);
-  fmK=S0.map(([x,y])=>nrM(x,y));
-  {
-    const tgt=[0,1,2,3].map(k=>Math.floor(NP/4)+(k<NP%4?1:0));
-    const cnt=[0,0,0,0];fmK.forEach(k=>cnt[k]++);
-    for(;;){
-      let src=-1,dst=-1;
-      for(let k=0;k<4;k++){
-        if(cnt[k]>tgt[k]&&(src<0||cnt[k]-tgt[k]>cnt[src]-tgt[src]))src=k;
-        if(cnt[k]<tgt[k]&&(dst<0||tgt[k]-cnt[k]>tgt[dst]-cnt[dst]))dst=k;
-      }
-      if(src<0||dst<0)break;
-      let bi=-1,bs=Infinity;
-      for(let i=0;i<NP;i++)
-        if(fmK[i]===src){const d=(S0[i][0]-MU[dst][0])**2+(S0[i][1]-MU[dst][1])**2;if(d<bs){bs=d;bi=i;}}
-      fmK[bi]=dst;cnt[src]--;cnt[dst]++;
-    }
-  }
-  fmX1=fmK.map(k=>[MU[k][0]+SD*rn(),MU[k][1]+SD*rn()]);
-  PP=[[],[],[]];
-  for(let m=0;m<3;m++)PP[m]=S0.map(([x,y])=>({tr:[[x,y]],cur:[x,y],x0:[x,y]}));
+  clearTimeout(timer);
+  si=0;restarting=false;DCT=DCF=null;lastSi=-1;mkSch();
+  const S0=Array.from({length:NP},()=>[rn()*SM,rn()*SM]); // same starting noise for every sampler
+  PP=TC.map(()=>S0.map(([x,y])=>({tr:[[x,y]],cur:[x,y]})));
 }
 
-function doStep(){
-  if(si>=NS){if(!restarting){restarting=true;setTimeout(()=>{restarting=false;init();},900);}return;}
-  const sg=sigs[si],sn=sigs[si+1],bt=sg*sg-sn*sn,dt=1/NS;
-  const nb=Math.sqrt(bt);
-  for(let i=0;i<NP;i++){
-    const a=PP[0][i],b=PP[1][i],c=PP[2][i];
-    const[ax,ay]=a.cur,[bx,by]=b.cur,[cx,cy]=c.cur;
-    const[asx,asy]=scr(ax,ay,sg),[bsx,bsy]=scr(bx,by,sg);
-    a.cur=[cl(ax+2*bt*asx+nb*rn()),cl(ay+2*bt*asy+nb*rn())];
-    b.cur=[cl(bx+bt*bsx),cl(by+bt*bsy)];
-    const[tx,ty]=fmX1[i],[ox,oy]=c.x0;
-    c.cur=[cl(cx+dt*(tx-ox)),cl(cy+dt*(ty-oy))];
-    a.tr.push([...a.cur]);b.tr.push([...b.cur]);c.tr.push([...c.cur]);
+// One update from noise level s to sn. D = x + s^2*score is the posterior mean E[x0|x].
+const STEP=[
+  function ddpm(x,y,s,sn){ // ancestral step: sample q(x_sn | x_s, x0=D)
+    const[gx,gy]=scr(x,y,s),b=s*s-sn*sn,n=sn/s*Math.sqrt(b);
+    return[x+b*gx+n*rn(),y+b*gy+n*rn()];
+  },
+  function ddim(x,y,s,sn){ // D + (sn/s)(x-D)
+    const[gx,gy]=scr(x,y,s),b=s*(s-sn);
+    return[x+b*gx,y+b*gy];
+  },
+  function fm(x,y,s,sn,t,dt){ // Euler step on the marginal velocity
+    const[vx,vy]=vel(x,y,t);
+    return[x+dt*vx,y+dt*vy];
+  },
+  function renoise(x,y,s,sn){ // D + sn*z: the old noise is discarded entirely
+    const[gx,gy]=scr(x,y,s);
+    return[x+s*s*gx+sn*rn(),y+s*s*gy+sn*rn()];
   }
+];
+
+function doStep(){
+  if(si>=NS){if(!restarting){restarting=true;timer=setTimeout(init,900);}return;}
+  const s=sigs[si],sn=sigs[si+1],t=fmT[si],dt=fmT[si+1]-t;
+  PP.forEach((ps,m)=>{for(const p of ps){p.cur=STEP[m](p.cur[0],p.cur[1],s,sn,t,dt);p.tr.push(p.cur);}});
   si++;
 }
 
@@ -161,17 +162,17 @@ function mkDen(){
   ox.putImageData(id,0,0);return oc;
 }
 
-function mkDenT(sig){
+function mkDenT(a,v0){
   const LW=106,LH=110;
   const oc=document.createElement('canvas');oc.width=LW;oc.height=LH;
   const ox=oc.getContext('2d');
   const id=ox.createImageData(LW,LH);const d=id.data;
   let mx=0;
-  for(let ly=0;ly<LH;ly+=3)for(let lx=0;lx<LW;lx+=3){const x=(lx/LW*2-1)*DOM,y=-(ly/LH*2-1)*DOM,v=denSig(x,y,sig);if(v>mx)mx=v;}
+  for(let ly=0;ly<LH;ly+=3)for(let lx=0;lx<LW;lx+=3){const x=(lx/LW*2-1)*DOM,y=-(ly/LH*2-1)*DOM,v=denAt(x,y,a,v0);if(v>mx)mx=v;}
   if(mx<1e-20)mx=1;
   for(let ly=0;ly<LH;ly++)for(let lx=0;lx<LW;lx++){
     const x=(lx/LW*2-1)*DOM,y=-(ly/LH*2-1)*DOM;
-    const t=Math.pow(Math.min(1,denSig(x,y,sig)/mx),0.44);
+    const t=Math.pow(Math.min(1,denAt(x,y,a,v0)/mx),0.44);
     const idx=(ly*LW+lx)*4;
     d[idx]=15+t*45|0;d[idx+1]=140+t*90|0;d[idx+2]=45+t*30|0;d[idx+3]=t*185|0;
   }
@@ -182,21 +183,23 @@ function hr(hex,a){const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5)
 
 function render(){
   if(!DC)DC=mkDen();
-  if(showDens){
-    const sig=sigs[Math.min(si,NS-1)];
-    if(Math.abs(sig-lastSigT)/Math.max(lastSigT,0.001)>0.06||lastSigT<0){DCT=mkDenT(sig);lastSigT=sig;}
+  if(showDens&&lastSi!==si){
+    const s=sigs[si],t=fmT[si];
+    DCT=mkDenT(1,SD*SD+s*s);
+    DCF=mkDenT(t,(1-t)*(1-t)*SM*SM+t*t*SD*SD); // flow matching follows its own path of marginals
+    lastSi=si;
   }
-  for(let m=0;m<3;m++){
+  for(let m=0;m<PP.length;m++){
     const ctx=CXS[m],col=TC[m];
     ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
     ctx.drawImage(DC,0,0,CW,CH);
-    if(showDens&&DCT)ctx.drawImage(DCT,0,0,CW,CH);
+    if(showDens&&DCT)ctx.drawImage(m===2?DCF:DCT,0,0,CW,CH);
     ctx.strokeStyle='rgba(100,116,139,0.16)';ctx.lineWidth=0.4;
     const[ax0,ay0]=tc(-DOM,0),[ax1,ay1]=tc(DOM,0);
     ctx.beginPath();ctx.moveTo(ax0,ay0);ctx.lineTo(ax1,ay1);ctx.stroke();
     const[bx0,by0]=tc(0,-DOM),[bx1,by1]=tc(0,DOM);
     ctx.beginPath();ctx.moveTo(bx0,by0);ctx.lineTo(bx1,by1);ctx.stroke();
-    ctx.strokeStyle=hr(col,0.45);ctx.lineWidth=0.85;
+    ctx.strokeStyle=hr(col,m===3?0.25:0.45);ctx.lineWidth=0.85;
     ctx.beginPath();
     for(const p of PP[m]){
       if(p.tr.length<2)continue;
@@ -218,12 +221,12 @@ function render(){
     ctx.fill();
   }
   const pct=(si/NS*100).toFixed(1);
-  for(let m=0;m<3;m++)document.getElementById('pb'+m).style.width=pct+'%';
+  for(let m=0;m<PP.length;m++)document.getElementById('pb'+m).style.width=pct+'%';
   document.getElementById('stI').textContent=Math.min(si,NS);
   document.getElementById('stN').textContent=NS;
-  if(si>0&&si<=sigs.length){
-    document.getElementById('stS').textContent=sigs[Math.min(si-1,NS-1)].toFixed(3);
-    document.getElementById('stF').textContent=fmT[Math.min(si,NS)].toFixed(3);
+  {
+    document.getElementById('stS').textContent=sigs[si].toFixed(3);
+    document.getElementById('stF').textContent=fmT[si].toFixed(3);
   }
 }
 
@@ -247,8 +250,8 @@ document.getElementById('npSl').addEventListener('change',function(){
 });
 document.getElementById('btnDens').addEventListener('click',function(){
   showDens=!showDens;
-  this.textContent=showDens?'p_σ density: on':'p_σ density: off';
-  if(!showDens){DCT=null;lastSigT=-1;}
+  this.textContent=showDens?'noisy density: on':'noisy density: off';
+  lastSi=-1;
 });
 
 init();loop();

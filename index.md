@@ -16,7 +16,7 @@ title: "About me"
     <a href="https://scholar.google.com/citations?user=eO4bW58AAAAJ&hl=en&oi=ao" target="_blank" style="text-decoration:none; font-size:0.88rem; padding:5px 12px; border:1px solid #ccc; border-radius:5px;">Google Scholar</a>
     <a href="https://github.com/LiamMry" target="_blank" style="text-decoration:none; font-size:0.88rem; padding:5px 12px; border:1px solid #ccc; border-radius:5px;">GitHub</a>
     <a href="https://www.linkedin.com/in/liam-moroy/" target="_blank" style="text-decoration:none; font-size:0.88rem; padding:5px 12px; border:1px solid #ccc; border-radius:5px;">LinkedIn</a>
-    <a href="/LIAM_MOROY_CV.pdf" download style="text-decoration:none; font-size:0.88rem; padding:5px 12px; border:1px solid #ccc; border-radius:5px;">↓ CV (Academic)</a>
+    <a href="/LIAM_MOROY_CV.pdf" download style="text-decoration:none; font-size:0.88rem; padding:5px 12px; border:1px solid #ccc; border-radius:5px;">↓ CV</a>
     <!-- <a href="/MOROY-CV.pdf" download style="text-decoration:none; font-size:0.88rem; padding:5px 12px; border:1px solid #ccc; border-radius:5px;">↓ CV (Industry)</a> -->
   </div>
 </div>
@@ -70,7 +70,7 @@ First, unconditional generation: the reverse process turns pure noise into a fac
 
 ### Demo 3 — Not all samplers are equal
 
-Given a trained score network, there are many ways to integrate the reverse SDE. The comparison below runs three algorithms on the same target distribution: DDPM (full stochastic SDE), DDIM (probability flow ODE), and OT-Flow Matching (straight interpolant paths). All three converge, but with very different trajectory geometries and step-count requirements.
+Given a trained score network, there are many ways to go from noise to data. The comparison below starts four samplers from the same noise and runs them towards the same target: DDPM (stochastic reverse SDE), DDIM (deterministic probability flow ODE), Flow Matching (the ODE of the marginal velocity field), and re-noising (denoise to the posterior mean 𝔼[x<sub>0</sub> | x<sub>t</sub>], then add entirely fresh noise at the next level). The trajectory geometries are very different, and so is the accuracy: re-noising visits every mode, but with many steps its samples cluster too tightly around them, because the posterior mean is used where a posterior sample would be needed.
 
 Understanding these trade-offs matters for inverse problems: a sampler that needs 1000 steps for clean generation may be impractical inside an iterative reconstruction loop. Much of my current work is about closing this gap, achieving accurate posterior sampling in far fewer function evaluations.
 

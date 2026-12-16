@@ -10,13 +10,13 @@ layout: post
 <div style="border: 1px solid rgba(74,144,217,0.35); border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; background: rgba(74,144,217,0.05);">
   <div style="font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.07em; color:#4a90d9; margin-bottom:0.5rem;">Key contribution</div>
   <p style="margin:0 0 0.5rem;"><strong>Posterior Gap formalism</strong> — a decomposed, tractable framework to measure how far any generative modelling method is from true posterior sampling, without requiring ground-truth posterior access.</p>
-  <p style="margin:0 0 0.5rem;"><strong>NCE-based calibration</strong> — a parameter-free strategy that enforces residual Gaussianity and is shown to minimise the full Posterior Gap across DPS, ΠG, and FPS.</p>
+  <p style="margin:0 0 0.5rem;"><strong>NCE-based calibration</strong> — a parameter-free strategy that enforces residual Gaussianity and is shown to minimise the full Posterior Gap across DPS, ΠGDM, and FPS.</p>
   <p style="margin:0; font-size:0.88rem; opacity:0.75;">Application: sparse-view CT (6–180 projections) · Benchmarked on JET, LDCT, and LIDC datasets · <a href="https://doi.org/10.1109/JSTSP.2026.3659332">IEEE JSTSP 2026</a></p>
 </div>
 
 ### 🧠 Overview
 
-This work is an extended version of our [ICASSP 2025 paper]("https://ieeexplore.ieee.org/document/10888207"). It formalizes the notion of **Posterior Gap (PG)**, the discrepancy between the true posterior distribution and the approximation induced by a **generative model**, and proposes a practical framework to evaluate it for **Sparse-View CT (SVCT)**. We also introduce an **NCE-based calibration strategy** for PnP methods and conduct a comprehensive benchmark of DPS, ΠG, and FPS across three datasets.
+This work is an extended version of our [ICASSP 2025 paper](https://ieeexplore.ieee.org/document/10888207). It formalizes the notion of **Posterior Gap (PG)**, the discrepancy between the true posterior distribution and the approximation induced by a **generative model**, and proposes a practical framework to evaluate it for **Sparse-View CT (SVCT)**. We also introduce an **NCE-based calibration strategy** for PnP methods and conduct a comprehensive benchmark of DPS, ΠGDM, and FPS across three datasets.
 
 
 
@@ -76,10 +76,10 @@ $$
 ## 🔍 Methods Compared
 
 - **DPS** [Chung et al., ICLR 2023]: approximates the likelihood score via Tweedie's estimator; includes a sensitive hyperparameter \\( \zeta \\)
-- **ΠG** [Song et al., ICLR 2023]: pseudoinverse-guided approximation with a time-dependent scaling factor
+- **ΠGDM** [Song et al., ICLR 2023]: pseudoinverse-guided approximation with a time-dependent scaling factor
 - **FPS** [Dou & Song, ICLR 2024]: filtering-based approach that conditions on a progressively noised measurement \\( \mathbf{y}_t \\); no tunable hyperparameter
 
-Calibrated counterparts (**wDPS**, **wΠG**, **wFPS**) are obtained by tuning a scalar parameter to enforce NCE \\( \approx 1 \\).
+Calibrated counterparts (**wDPS**, **wΠGDM**, **wFPS**) are obtained by tuning a scalar parameter to enforce NCE \\( \approx 1 \\).
 
 ---
 
@@ -91,18 +91,18 @@ $$
 \varrho^\star_\text{DPS} = \arg\min_{\varrho_\text{DPS}} \left( \text{NCE}(\tilde{p}(\mathbf{z};\, \varrho_\text{DPS})) - 1 \right)^2
 $$
 
-This can be solved efficiently via golden-section search. The NCE calibration also yields a near-minimal PPS-MMD and DCORR, validating its theoretical soundness. The same scalar calibration principle is applied to ΠG and FPS for fair comparison, though it is not expected to benefit those methods.
+This can be solved efficiently via golden-section search. The NCE calibration also yields a near-minimal PPS-MMD and DCORR, validating its theoretical soundness. The same scalar calibration principle is applied to ΠGDM and FPS for fair comparison, though it is not expected to benefit those methods.
 
 ---
 
 ## 📊 Key Findings
 
 - **All uncalibrated methods exhibit a substantial Posterior Gap**, which grows as the number of projections decreases.
-- **DPS** systematically overfits (NCE \\( \ll 1 \\)); **FPS** underfits (NCE \\( \gg 1 \\)); **ΠG** severely overfits across all \\( p \\).
+- **DPS** systematically overfits (NCE \\( \ll 1 \\)); **FPS** underfits (NCE \\( \gg 1 \\)); **ΠGDM** severely overfits across all \\( p \\).
 - **wDPS** is the clear winner after calibration: it achieves near-ideal NCE values and the lowest (or second-lowest) CMMD across all three datasets and projection counts.
 - **FPS** has inherent posterior robustness — calibration is unnecessary and actually harmful, disrupting its natural prior-likelihood balance.
-- **wΠG** improves PRS but degrades PPS, due to the replacement of its time-dependent scaling with a fixed scalar.
-- **PSNR curves are misleading**: DPS and ΠG show competitive PSNR despite exhibiting large Posterior Gaps, confirming that estimation error metrics do not capture posterior quality.
+- **wΠGDM** improves PRS but degrades PPS, due to the replacement of its time-dependent scaling with a fixed scalar.
+- **PSNR curves are misleading**: DPS and ΠGDM show competitive PSNR despite exhibiting large Posterior Gaps, confirming that estimation error metrics do not capture posterior quality.
 
 ---
 
@@ -122,7 +122,7 @@ All images are resized to 128×128 and normalized to [0, 1]. Noise standard devi
 
 > **PnP diffusion models are not reliable posterior samplers in highly underdetermined regimes.**  
 > PSNR/SSIM alone are insufficient: the Posterior Gap framework—decomposed into PPS, PRS, and independence—provides a more complete picture of reconstruction quality.  
-> When carefully calibrated, **wDPS** outperforms FPS and ΠG, though it requires recalibration upon any change to the observation model. **FPS** offers calibration-free robustness, making it preferable for dynamic or frequently changing acquisition settings.
+> When carefully calibrated, **wDPS** outperforms FPS and ΠGDM, though it requires recalibration upon any change to the observation model. **FPS** offers calibration-free robustness, making it preferable for dynamic or frequently changing acquisition settings.
 
 ---
 
