@@ -20,4 +20,4 @@ permalink: /simca/
 
 ### 🧠 Overview
 
-Methods such as DPS steer a pretrained generative model towards a measurement with **guidance weights** that are usually tuned by hand. We show that choosing them is a **two-dimensional least-squares problem** at each timestep, which can be solved from a single minibatch of sampling trajectories.
+Methods such as DPS steer a pretrained generative model towards a measurement with **guidance weights** that are usually tuned by hand. We show that choosing them is a **two-dimensional least-squares problem** at each timestep, which can be solved from a single minibatch of sampling trajectories. The fitted weights are also informative: at each timestep, they measure how much the measurement explains beyond the pretrained model, almost nothing at high noise and more and more as the image takes shape.

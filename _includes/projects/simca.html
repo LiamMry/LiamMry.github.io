@@ -35,6 +35,7 @@
   <div class="wrap">
     <h2>Two numbers per timestep, solved in closed form</h2>
     <div class="text">
+      <p class="lead intuition">At every step, a training-free sampler mixes two directions: where the pretrained model wants to go, and where the measurement says the image should be. Instead of guessing the mix, SIMCA asks the data.</p>
       <p>The conditional prediction is approximated by a weighted sum of the pretrained network \(\mathbf{u}_\theta\) and a measurement-guidance term \(\mathbf{f}\):</p>
       <div class="math">\[\mathbf{c}_\theta(\mathbf{x}_t,\mathbf{y},t)\;\approx\; w_{u,t}\,\mathbf{u}_\theta(\mathbf{x}_t,t)+w_{f,t}\,\mathbf{f}(\mathbf{x}_t,\mathbf{y},t)\]</div>
       <p>SIMCA (<b>sim</b>ulation-based <b>ca</b>libration) fits both weights on a few images with known ground truth. Finding the best combination is a projection of the score- or flow-matching target \(\boldsymbol{\psi}_t\) onto the plane spanned by \(\mathbf{u}_\theta\) and \(\mathbf{f}\), that is, a 2×2 linear system.</p>
@@ -49,7 +50,10 @@
 
 <section class="band" id="weights">
   <div class="wrap">
-    <h2>The best weights are far from constant</h2>
+    <h2>What the weights reveal</h2>
+    <div class="text">
+      <p>Because the weights come from a least-squares fit, they are more than tuning knobs: they are regression coefficients. At each timestep, the guidance weight \(w_{f,t}\) measures how much of the target the measurement term accounts for, beyond what the pretrained model already predicts. Reading the curves from noise to image shows when the measurement is worth listening to.</p>
+    </div>
     <div class="tabs" data-tabs="weights"><button type="button" aria-pressed="true" data-v="FFHQ">FFHQ</button><button type="button" aria-pressed="false" data-v="ImageNet">ImageNet</button></div>
     <div class="legend"><span><i style="background:var(--s1)"></i>Box inpainting</span><span><i style="background:var(--s2)"></i>Random inpainting</span><span><i style="background:var(--s3)"></i>Super-resolution ×4</span><span><i style="background:var(--s4)"></i>Gaussian deblurring</span><span><i style="background:var(--s5)"></i>Motion deblurring</span></div>
     <div class="charts">
@@ -58,6 +62,12 @@
     </div>
     <p class="caption">Weights fitted by SIMCA with 1000 steps, from noise (left) to image (right). The dashed line is the uncalibrated choice, where both weights equal 1. The fitted guidance weight starts far below it and changes with the operator, while the prior weight only leaves 1 in the last steps.</p>
     <details><summary>Show values as a table</summary><div class="scroll" id="wtable"></div></details>
+    <div class="text reading">
+      <p><b>At high noise, the measurement explains almost nothing.</b> The fitted guidance weight is between \(10^{-7}\) and \(10^{-6}\), whereas uncalibrated guidance uses 1. The measurement term adds little the pretrained model does not already know, and following it at full strength would mostly inject error.</p>
+      <p><b>As the noise fades, the measurement takes over.</b> The guidance weight grows by six to nine orders of magnitude, and it matters most in the last steps, where the measurement pins down the details of the image. How fast it grows depends on the operator: it rises earliest for super-resolution.</p>
+      <p><b>The pretrained model is already well scaled.</b> The prior weight stays at 1 for almost the whole trajectory, and only rises in the last steps, where it corrects the gap between the states seen in training and those visited during sampling.</p>
+      <p>The weights therefore double as a diagnostic of the measurement term itself. In the paper's ablation, DPS, ΠGDM and TMPD differ by up to 2.8 dB before calibration and by less than 0.15 dB after it: most of what separated them was how strongly they were weighted.</p>
+    </div>
   </div>
 </section>
 
