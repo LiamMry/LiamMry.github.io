@@ -1,5 +1,5 @@
 ---
-title:  "Getting Your Guidance Weights Right in Diffusion and Flow-Matching Posterior Sampling - arXiv 2026"
+title:  "Getting Your Guidance Weights Right in Diffusion and Flow-Matching Posterior Sampling - ICLR 2027"
 description: "SIMCA calibrates the guidance weights of training-free diffusion and flow-matching posterior samplers in closed form, and cuts diffusion sampling from 1000 to 50 steps."
 image: /assets/simca/social.jpg
 mathjax: true
@@ -15,7 +15,7 @@ permalink: /simca/
   <div style="font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.07em; color:#4a90d9; margin-bottom:0.5rem;">Key contribution</div>
   <p style="margin:0 0 0.5rem;"><strong>SIMCA</strong> — a closed-form, offline calibration of the guidance weights in training-free posterior sampling: one 2×2 linear system per timestep, with no retraining and no hand-tuning.</p>
   <p style="margin:0 0 0.5rem;"><strong>20× fewer sampling steps</strong> — calibrated diffusion samplers go from 1000 to 50 steps with no significant loss in reconstruction quality.</p>
-  <p style="margin:0; font-size:0.88rem; opacity:0.75;">Diffusion and flow matching · FFHQ, ImageNet, CelebA and AFHQ-Cat · <a href="https://arxiv.org/abs/2610.03503">arXiv</a> · <a href="https://github.com/LiamMry/simca">Code</a></p>
+  <p style="margin:0; font-size:0.88rem; opacity:0.75;">ICLR 2027 · Diffusion and flow matching · FFHQ, ImageNet, CelebA and AFHQ-Cat · <a href="https://arxiv.org/abs/2610.03503">arXiv</a> · <a href="https://github.com/LiamMry/simca">Code</a></p>
 </div>
 
 ### 🧠 Overview
